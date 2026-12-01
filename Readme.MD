@@ -179,7 +179,7 @@ erDiagram
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone 
+   git clone https://github.com/Caadaavid/Laboratory4
    cd farmacia
    ```
 2. **Requisitos previos:** Tener instalado **JDK 21** y **Maven 3.8+**.
