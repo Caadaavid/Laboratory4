@@ -1,0 +1,46 @@
+[ {
+  "codigo" : "PROD-001",
+  "nombre" : "Vitamina C",
+  "categoriaCodigo" : "CAT-05",
+  "categoriaNombre" : "Vitaminas",
+  "precio" : 15000,
+  "cantidadDisponible" : 30,
+  "fechaVencimiento" : "2027-09-30",
+  "activo" : true
+}, {
+  "codigo" : "PROD-002",
+  "nombre" : "Jabón antibacterial",
+  "categoriaCodigo" : "CAT-03",
+  "categoriaNombre" : "Higiene",
+  "precio" : 8000,
+  "cantidadDisponible" : 25,
+  "fechaVencimiento" : "2027-11-30",
+  "activo" : true
+}, {
+  "codigo" : "PROD-003",
+  "nombre" : "Acetaminofén 500mg",
+  "categoriaCodigo" : "CAT-01",
+  "categoriaNombre" : "Medicamentos",
+  "precio" : 4500,
+  "cantidadDisponible" : 50,
+  "fechaVencimiento" : "2027-07-30",
+  "activo" : true
+}, {
+  "codigo" : "PROD-004",
+  "nombre" : "Alcohol antiséptico 350ml",
+  "categoriaCodigo" : "CAT-04",
+  "categoriaNombre" : "Primeros auxilios",
+  "precio" : 6200,
+  "cantidadDisponible" : 15,
+  "fechaVencimiento" : "2028-01-30",
+  "activo" : true
+}, {
+  "codigo" : "PROD-005",
+  "nombre" : "Lote prueba vencido",
+  "categoriaCodigo" : "CAT-01",
+  "categoriaNombre" : "Medicamentos",
+  "precio" : 10000,
+  "cantidadDisponible" : 5,
+  "fechaVencimiento" : "2026-11-20",
+  "activo" : true
+} ]

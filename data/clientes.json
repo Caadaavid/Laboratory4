@@ -1,0 +1,13 @@
+[ {
+  "identificacion" : "1001234567",
+  "nombre" : "Laura Gómez",
+  "telefono" : "3104567890",
+  "correo" : "laura.gomez@correo.com",
+  "activo" : true
+}, {
+  "identificacion" : "1009876543",
+  "nombre" : "Carlos Restrepo",
+  "telefono" : "3209876543",
+  "correo" : "carlos.restrepo@correo.com",
+  "activo" : true
+} ]

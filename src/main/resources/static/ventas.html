@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas — Farmacia Salud y Vida</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-farmacia shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/index.html">💊 Farmacia Salud y Vida</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/ventas.html">Ventas</a></li>
+                <li class="nav-item"><a class="nav-link" href="/productos.html">Productos</a></li>
+                <li class="nav-item"><a class="nav-link" href="/categorias.html">Categorías</a></li>
+                <li class="nav-item"><a class="nav-link" href="/clientes.html">Clientes</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container my-4">
+    <div id="alertaContainer"></div>
+
+    <!-- SECCIÓN 1: NUEVA VENTA -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+            <span>Registrar Nueva Venta</span>
+            <span class="badge bg-light text-dark border">ID consecutivo automático (1000, 1010...)</span>
+        </div>
+        <div class="card-body">
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label for="clienteSelect" class="form-label fw-semibold">Cliente *</label>
+                    <select id="clienteSelect" class="form-select" required>
+                        <option value="">Seleccione un cliente...</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="fechaVenta" class="form-label fw-semibold">Fecha de Venta *</label>
+                    <input type="date" id="fechaVenta" class="form-control" required>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- AGREGAR PRODUCTO AL DETALLE -->
+            <div class="row g-2 align-items-end mb-2">
+                <div class="col-md-6">
+                    <label for="productoSelect" class="form-label fw-semibold">Producto</label>
+                    <select id="productoSelect" class="form-select">
+                        <option value="">Seleccione un producto...</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="cantidadInput" class="form-label fw-semibold">Cantidad</label>
+                    <input type="number" id="cantidadInput" class="form-control" min="1" step="1" value="1">
+                </div>
+                <div class="col-md-3 d-grid">
+                    <button type="button" id="btnAgregarItem" class="btn btn-outline-primary">+ Agregar a la venta</button>
+                </div>
+            </div>
+
+            <!-- ADVERTENCIA EN TIEMPO REAL DE STOCK O VENCIMIENTO -->
+            <div id="infoProductoSeleccionado" class="small mb-3"></div>
+
+            <!-- TABLA DE DETALLE DE LA VENTA ACTUAL -->
+            <div class="table-responsive mb-3">
+                <table class="table table-bordered align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Producto</th>
+                        <th class="text-center">Cantidad</th>
+                        <th class="text-end">Precio Unitario</th>
+                        <th class="text-end">Subtotal</th>
+                        <th class="text-center">Quitar</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tablaDetalleActual">
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-3">Agregue al menos un producto para iniciar la venta.</td>
+                    </tr>
+                    </tbody>
+                    <tfoot>
+                    <tr class="table-light">
+                        <th colspan="4" class="text-end fs-5">TOTAL A PAGAR:</th>
+                        <th class="text-end fs-5 text-success" id="totalVentaTexto">$ 0</th>
+                        <th></th>
+                    </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <button type="button" id="btnLimpiarVenta" class="btn btn-outline-secondary">Limpiar</button>
+                <button type="button" id="btnConfirmarVenta" class="btn btn-farmacia px-4">Confirmar Venta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 2: HISTORIAL DE VENTAS -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white fw-bold">Historial de Ventas Registradas</div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th>N° Venta</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Productos</th>
+                        <th class="text-end">Total</th>
+                        <th class="text-end">Detalle</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tablaHistorialVentas"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- MODAL DETALLE DE VENTA -->
+<div class="modal fade" id="modalDetalleVenta" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="modalTituloVenta">Detalle de Venta</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body" id="modalCuerpoVenta"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/ventas.js"></script>
+</body>
+</html>

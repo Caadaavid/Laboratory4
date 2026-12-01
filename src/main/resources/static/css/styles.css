@@ -1,0 +1,43 @@
+:root {
+    --primary-farmacia: #0d6e6e;
+    --primary-dark: #094f4f;
+    --accent-soft: #e6f4f1;
+}
+
+body {
+    background-color: #f4f7f6;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.navbar-farmacia {
+    background-color: var(--primary-farmacia);
+}
+
+.btn-farmacia {
+    background-color: var(--primary-farmacia);
+    border-color: var(--primary-farmacia);
+    color: #fff;
+}
+
+.btn-farmacia:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #fff;
+}
+
+.card-stat {
+    border: none;
+    border-left: 4px solid var(--primary-farmacia);
+    border-radius: 0.6rem;
+    transition: transform 0.15s ease;
+}
+
+.card-stat:hover {
+    transform: translateY(-2px);
+}
+
+.table thead th {
+    background-color: var(--accent-soft);
+    color: var(--primary-dark);
+    font-weight: 600;
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmacia Salud y Vida — Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-farmacia shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/index.html">💊 Farmacia Salud y Vida</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="/index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="/ventas.html">Ventas</a></li>
+                <li class="nav-item"><a class="nav-link" href="/productos.html">Productos</a></li>
+                <li class="nav-item"><a class="nav-link" href="/categorias.html">Categorías</a></li>
+                <li class="nav-item"><a class="nav-link" href="/clientes.html">Clientes</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container my-4">
+    <div class="p-4 mb-4 bg-white rounded-3 shadow-sm border">
+        <h1 class="h3 fw-bold text-dark">Panel de Gestión — Farmacia Salud y Vida</h1>
+        <p class="text-muted mb-3">
+            Control de inventario, vencimientos, catálogo maestro y registro transaccional de ventas.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="/ventas.html" class="btn btn-farmacia">+ Registrar Nueva Venta</a>
+            <a href="/productos.html" class="btn btn-outline-secondary">Consultar Inventario</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4" id="resumenCards">
+        <div class="col-md-3 col-sm-6">
+            <div class="card card-stat shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Productos Activos</div>
+                    <div class="h2 fw-bold mb-0" id="statProductos">-</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card card-stat shadow-sm h-100" style="border-left-color: #dc3545;">
+                <div class="card-body">
+                    <div class="text-muted small">Sin Stock / Vencidos</div>
+                    <div class="h2 fw-bold text-danger mb-0" id="statAlertas">-</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card card-stat shadow-sm h-100" style="border-left-color: #0d6efd;">
+                <div class="card-body">
+                    <div class="text-muted small">Clientes Registrados</div>
+                    <div class="h2 fw-bold mb-0" id="statClientes">-</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card card-stat shadow-sm h-100" style="border-left-color: #198754;">
+                <div class="card-body">
+                    <div class="text-muted small">Ventas Realizadas</div>
+                    <div class="h2 fw-bold text-success mb-0" id="statVentas">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white fw-bold">Alertas Rápidas de Inventario</div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Stock</th>
+                        <th>Vencimiento</th>
+                        <th>Novedad</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tablaAlertas">
+                    <tr><td colspan="6" class="text-center text-muted py-3">Cargando inventario...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/api.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const [productos, clientes, ventas] = await Promise.all([
+                API.request('/api/productos'),
+                API.request('/api/clientes'),
+                API.request('/api/ventas')
+            ]);
+
+            const hoy = API.fechaHoyISO();
+            const activos = productos.filter(p => p.activo);
+            const conAlerta = activos.filter(p => p.cantidadDisponible === 0 || p.fechaVencimiento < hoy);
+
+            document.getElementById('statProductos').textContent = activos.length;
+            document.getElementById('statAlertas').textContent = conAlerta.length;
+            document.getElementById('statClientes').textContent = clientes.filter(c => c.activo).length;
+            document.getElementById('statVentas').textContent = ventas.length;
+
+            const tbody = document.getElementById('tablaAlertas');
+            if (conAlerta.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-success py-3">Todo el inventario activo está disponible y vigente.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = conAlerta.map(p => {
+                const vencido = p.fechaVencimiento < hoy;
+                const sinStock = p.cantidadDisponible === 0;
+                const badge = vencido
+                    ? '<span class="badge bg-danger">Producto Vencido</span>'
+                    : '<span class="badge bg-warning text-dark">Sin Existencias</span>';
+                return `
+                    <tr>
+                        <td class="fw-semibold">${p.codigo}</td>
+                        <td>${p.nombre}</td>
+                        <td>${p.categoriaNombre || p.categoriaCodigo}</td>
+                        <td>${p.cantidadDisponible}</td>
+                        <td>${p.fechaVencimiento}</td>
+                        <td>${badge}</td>
+                    </tr>
+                `;
+            }).join('');
+        } catch (err) {
+            console.error(err);
+        }
+    });
+</script>
+</body>
+</html>

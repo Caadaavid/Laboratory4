@@ -1,0 +1,26 @@
+[ {
+  "codigo" : "CAT-01",
+  "nombre" : "Medicamentos",
+  "descripcion" : "Fármacos de venta libre y bajo fórmula médica",
+  "activo" : true
+}, {
+  "codigo" : "CAT-02",
+  "nombre" : "Cuidado personal",
+  "descripcion" : "Artículos para el cuidado diario de la piel y el cuerpo",
+  "activo" : true
+}, {
+  "codigo" : "CAT-03",
+  "nombre" : "Higiene",
+  "descripcion" : "Productos de limpieza y desinfección personal",
+  "activo" : true
+}, {
+  "codigo" : "CAT-04",
+  "nombre" : "Primeros auxilios",
+  "descripcion" : "Insumos básicos para curaciones y emergencias",
+  "activo" : true
+}, {
+  "codigo" : "CAT-05",
+  "nombre" : "Vitaminas",
+  "descripcion" : "Suplementos vitamínicos y nutricionales",
+  "activo" : true
+} ]
